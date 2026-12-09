@@ -314,6 +314,12 @@ body.ses #rest{bottom:calc(12px + var(--sb))}
 </style>
 
 <style>
+/* Tags */
+.tagc{margin-top:-2px!important}
+.tagc .chip{height:32px;font-size:14px;padding:0 12px}
+.tagl{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 4px}
+.tagl span{font-size:12px;padding:3px 8px;border-radius:var(--rx);background:var(--s2);color:var(--mut)}
+.hint.stretch svg{color:var(--grn)}
 /* Exercise guide */
 .swc{position:relative;overflow:hidden;border-radius:inherit}
 .swb{position:absolute;right:0;top:0;bottom:0;width:80px;display:grid;place-items:center;background:var(--s2)}
@@ -469,14 +475,14 @@ const ic=(n,c='')=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" s
 const LOGO=c=>`<svg viewBox="0 0 512 512" class="${c}" aria-hidden="true"><rect width="512" height="512" style="fill:var(--s2)"/><rect x="92" y="245" width="328" height="22" rx="4" style="fill:var(--ink)"/><rect x="150" y="232" width="18" height="48" rx="4" style="fill:var(--mut)"/><rect x="178" y="186" width="44" height="140" rx="9" style="fill:var(--red)"/><rect x="232" y="151" width="44" height="210" rx="9" style="fill:var(--red)"/><rect x="286" y="116" width="44" height="280" rx="9" style="fill:var(--red)"/></svg>`;
 
 /* ---------- exercise library: name | primary | secondary | equipment | compound/isolation ---------- */
-const MUS={chest:'Chest',back:'Back',delts:'Shoulders',traps:'Traps',biceps:'Biceps',triceps:'Triceps',forearms:'Forearms',quads:'Quads',hams:'Hamstrings',glutes:'Glutes',calves:'Calves',abs:'Abs'};
-const EQ={B:'Barbell',D:'Dumbbell',C:'Cable',M:'Machine',W:'Bodyweight'};
+const MUS={chest:'Chest',back:'Back',lowerback:'Lower back',delts:'Shoulders',traps:'Traps',biceps:'Biceps',triceps:'Triceps',forearms:'Forearms',quads:'Quads',hams:'Hamstrings',glutes:'Glutes',adductors:'Adductors',calves:'Calves',abs:'Abs',obliques:'Obliques'};
+const EQ={B:'Barbell',D:'Dumbbell',C:'Cable',M:'Machine',S:'Smith Machine',W:'Bodyweight',K:'Kettlebell',R:'Band',P:'Plate',T:'TRX',A:'Medicine Ball'};
 const LIB=`Barbell Bench Press|chest|triceps,delts|B|c
 Incline Barbell Bench Press|chest|delts,triceps|B|c
 Dumbbell Bench Press|chest|triceps,delts|D|c
 Incline Dumbbell Press|chest|delts,triceps|D|c
 Machine Chest Press|chest|triceps|M|c
-Smith Machine Incline Press|chest|delts,triceps|M|c
+Smith Machine Incline Press|chest|delts,triceps|S|c
 Weighted Dip|chest|triceps,delts|W|c
 Push-Up|chest|triceps,delts|W|c
 Cable Fly|chest||C|i
@@ -526,7 +532,7 @@ Back Squat|quads|glutes|B|c
 Front Squat|quads|glutes|B|c
 Hack Squat|quads|glutes|M|c
 Pendulum Squat|quads|glutes|M|c
-Smith Machine Squat|quads|glutes|M|c
+Smith Machine Squat|quads|glutes|S|c
 Leg Press|quads|glutes|M|c
 Bulgarian Split Squat|quads|glutes|D|c
 Walking Lunge|quads|glutes|D|c
@@ -553,10 +559,193 @@ Machine Crunch|abs||M|i
 Decline Crunch|abs||W|i
 Wrist Curl|forearms||D|i
 Reverse Curl|forearms|biceps|B|i`.split('\n').map(l=>{const [n,m,s,e,t]=l.split('|');return {id:slug(n),name:n,m,sec:s?s.split(','):[],eq:e,t}});
+/* More exercises: name | main muscle | helpers | equipment | c compound, i isolation, s stretch | target score (- none)
+   | extra tags | three how-to steps | where to feel it. Equipment and type tags are added automatically. */
+`Decline Barbell Bench Press|chest|triceps,delts|B|c|4||Hook your legs on a decline bench and unrack the bar over your chest;Lower the bar to your lower chest;Press up until your arms are straight|Lower chest
+Decline Dumbbell Press|chest|triceps|D|c|4||Lie on a decline bench with dumbbells at your lower chest;Press up and slightly together;Lower slowly into a stretch|Lower chest
+Floor Press|chest|triceps|B|c|3||Lie on the floor under the bar with knees bent;Lower until your upper arms rest on the floor;Pause, then press up|Chest and triceps in the top half of a press
+Dumbbell Floor Press|chest|triceps|D|c|3||Lie on the floor holding dumbbells over your chest;Lower until your upper arms touch the floor;Pause, then press up|Chest and triceps
+Smith Machine Bench Press|chest|triceps,delts|S|c|4||Set a flat bench so the bar meets your mid-chest;Unrack and lower to mid-chest;Press up with shoulder blades pinched|Middle chest
+Incline Machine Press|chest|delts,triceps|M|c|4||Set the seat so the handles start at upper-chest height;Press up and out;Return slowly until the chest stretches|Upper chest
+Landmine Press|chest|delts,triceps|B|c|3|Unilateral|Wedge one end of a barbell in a corner and hold the other at your shoulder;Press up and forward until your arm is straight;Lower back to your shoulder|Upper chest and front shoulder
+Svend Press|chest||P|i|2||Squeeze two small plates together at chest height;Press them straight out while squeezing hard;Bring them back to your chest|Inner chest
+Deficit Push-Up|chest|triceps,delts|W|c|4|Calisthenics|Put your hands on blocks or dumbbells so your chest can sink below them;Lower until your chest passes your hands;Push back up to straight arms|Chest, with a deep stretch
+Incline Push-Up|chest|triceps,delts|W|c|3|Calisthenics,Beginner|Put your hands on a bench or counter, body straight;Lower your chest to the edge;Push back up|Chest and triceps, easier than a floor push-up
+Decline Push-Up|chest|delts,triceps|W|c|3|Calisthenics|Put your feet on a bench and hands on the floor;Lower until your chest nearly touches the floor;Push back up|Upper chest and front shoulders
+Diamond Push-Up|triceps|chest|W|c|3|Calisthenics|Place your hands together under your chest, fingers forming a diamond;Lower with elbows close to your sides;Push back up|Triceps and inner chest
+Band Chest Press|chest|triceps|R|c|3||Loop a band behind your back or around a post and hold the ends at chest height;Press forward until your arms are straight;Return slowly|Chest
+Band Chest Fly|chest||R|i|3||Anchor a band behind you at chest height, arms open wide;Bring your hands together in a hugging arc;Open slowly|Inner chest
+TRX Chest Press|chest|triceps,delts|T|c|3|Calisthenics|Face away from the anchor holding the handles, body leaning forward;Lower your chest between the handles;Press back up keeping your body straight|Chest and triceps
+High-to-Low Cable Crossover|chest||C|i|4||Set the pulleys high and step forward;Sweep your hands down and together in front of your hips;Return slowly until your chest stretches|Lower chest
+Single-Arm Cable Press|chest|triceps|C|c|3|Unilateral|Stand facing away from a chest-height cable in a split stance;Press the handle forward until your arm is straight;Return slowly|Chest on the working side
+Kettlebell Floor Press|chest|triceps|K|c|3||Lie on the floor holding a kettlebell over your chest;Lower until your upper arm touches the floor;Press back up|Chest and triceps
+Ring Dip|chest|triceps,delts|W|c|4|Calisthenics|Support yourself on rings with arms straight, rings turned out;Lower until your shoulders are just below your elbows;Press back up while keeping the rings steady|Lower chest and triceps
+Bench Dip|triceps|chest,delts|W|c|2|Calisthenics,Beginner|Put your hands on a bench behind you, legs out in front;Lower until your elbows bend to about 90°;Press back up|Triceps
+Pendlay Row|back|biceps,traps|B|c|4|Explosive|Hinge until your torso is nearly flat, bar on the floor;Pull the bar explosively to your lower chest;Return it to the floor and reset each rep|Mid back and lats
+Seal Row|back|biceps,traps|B|c|5||Lie face down on a high bench with the bar below you;Row the bar up to the bench;Lower to straight arms|Mid back and lats, with no lower-back strain
+Inverted Row|back|biceps|W|c|3|Calisthenics,Beginner|Hang under a bar set at waist height, body straight;Pull your chest to the bar;Lower until your arms are straight|Mid back and lats
+TRX Row|back|biceps|T|c|3|Calisthenics|Lean back holding the handles, body straight;Row your chest up to your hands;Lower slowly|Mid back
+Kettlebell Row|back|biceps|K|c|4|Unilateral|Brace one hand on a bench, kettlebell hanging below;Row it toward your hip;Lower until your arm is straight|Lat on the working side
+Band Row|back|biceps|R|c|3||Anchor a band at chest height and step back;Row the handles to your ribs, squeezing your shoulder blades;Return slowly|Mid back
+Band Lat Pulldown|back|biceps|R|c|3||Anchor a band overhead and kneel below it;Pull your elbows down to your sides;Let your arms rise slowly|Lats
+Single-Arm Cable Row|back|biceps|C|c|4|Unilateral|Sit or stand at a low cable with one handle;Row it to your hip, letting your torso stay square;Reach forward into a stretch|Lat on the working side
+Single-Arm Lat Pulldown|back|biceps|C|c|4|Unilateral|Kneel or sit under a high cable with one handle;Pull your elbow down to your side;Let your arm rise into a full stretch|Lat on the working side
+Wide-Grip Pull-Up|back|biceps|W|c|4|Calisthenics|Hang with hands well outside your shoulders;Pull your chest toward the bar;Lower to a full hang|Upper lats
+Neutral-Grip Pull-Up|back|biceps|W|c|4|Calisthenics|Hang from parallel handles, palms facing each other;Pull until your chin clears the handles;Lower to a full hang|Lats and biceps
+Assisted Pull-Up Machine|back|biceps|M|c|4|Beginner|Kneel on the pad and choose assistance weight;Pull your chin above the handles;Lower to straight arms|Lats
+Meadows Row|back|biceps,traps|B|c|4|Unilateral|Stand side-on to a landmine bar and grip the end overhand;Row your elbow up and back;Lower into a stretch|Lat and upper back
+Smith Machine Row|back|biceps|S|c|4||Hinge forward under a Smith bar set at knee height;Row the bar to your lower ribs;Lower until your arms are straight|Mid back and lats
+Cable Pullover|back||C|i|4||Face a high cable holding a rope, arms overhead;Sweep the rope down to your thighs with straight arms;Raise slowly|Lats
+Muscle-Up|back|triceps,chest|W|c|3|Calisthenics,Explosive|Hang from a bar with a false grip;Pull explosively to your chest and roll your wrists over;Press up to straight arms on top of the bar|Lats into chest and triceps
+Superman|lowerback|glutes|W|i|2|Beginner|Lie face down with arms overhead;Lift your arms, chest and legs off the floor;Hold briefly, then lower|Lower back and glutes
+Bird Dog|lowerback|glutes,abs|W|i|1|Beginner,Mobility|Start on hands and knees;Reach one arm forward and the opposite leg back;Hold briefly and switch sides|Lower back and glutes, with abs keeping you steady
+Kettlebell Swing|glutes|hams,lowerback|K|c|3|Explosive|Hinge with the bell between your legs;Snap your hips forward to swing it to chest height;Let it fall back between your legs and repeat|Glutes and hamstrings
+Dead Hang|forearms|back|W|i|-|Hold,Grip,Calisthenics|Grip a bar shoulder-width;Hang with arms straight and shoulders relaxed;Hold for time|Grip and forearms, with a lat stretch
+Arnold Press|delts|triceps|D|c|4||Start with dumbbells at chin height, palms facing you;Rotate your palms forward as you press overhead;Reverse the rotation on the way down|Front and side shoulders
+Push Press|delts|triceps,quads|B|c|3|Explosive|Bar on your front shoulders;Dip your knees slightly and drive the bar overhead;Lower to your shoulders|Shoulders and triceps, powered by the legs
+Dumbbell Front Raise|delts||D|i|3||Hold dumbbells in front of your thighs;Raise them to shoulder height with straight arms;Lower slowly|Front of the shoulders
+Cable Front Raise|delts||C|i|3||Face away from a low cable, handle between your legs;Raise it to shoulder height;Lower slowly|Front of the shoulders
+Plate Front Raise|delts||P|i|3||Hold a plate at the sides;Raise it to eye level with straight arms;Lower slowly|Front of the shoulders
+Band Lateral Raise|delts||R|i|3||Stand on a band holding the ends at your sides;Raise your arms out to shoulder height;Lower slowly|Side of the shoulders
+Kettlebell Overhead Press|delts|triceps|K|c|4|Unilateral|Hold a kettlebell racked at your shoulder;Press it overhead until your arm is straight;Lower back to the rack|Front and side shoulder
+Pike Push-Up|delts|triceps|W|c|3|Calisthenics|Hips high in an upside-down V, hands shoulder-width;Lower your head toward the floor between your hands;Press back up|Shoulders and triceps
+Handstand Push-Up|delts|triceps|W|c|4|Calisthenics|Kick up into a handstand against a wall;Lower your head to the floor;Press back up to straight arms|Shoulders and triceps
+Band Pull-Apart|delts|traps|R|i|3|Beginner|Hold a band at chest height with straight arms;Pull it apart until it touches your chest;Return slowly|Back of the shoulders and upper back
+Cable Rear Delt Fly|delts|traps|C|i|4||Cross two high cables and hold the opposite ends;Sweep your arms out and back;Return slowly|Back of the shoulders
+Incline Y-Raise|delts|traps|D|i|3||Lie chest-down on an incline bench with light dumbbells;Raise your arms in a Y shape to ear height;Lower slowly|Back and side of the shoulders, lower traps
+Dumbbell Upright Row|delts|traps|D|i|3||Hold dumbbells in front of your thighs;Pull them up to lower-chest height, elbows leading;Lower slowly|Side shoulders and traps
+Smith Machine Shoulder Press|delts|triceps|S|c|4||Sit under a Smith bar set at chin height;Press up until your arms are nearly straight;Lower to chin level|Front and side shoulders
+Cable External Rotation|delts||C|i|2|Mobility|Stand side-on to an elbow-height cable, elbow at your side;Rotate your forearm away from your body;Return slowly|Back of the shoulder (rotator cuff)
+Lean-Away Lateral Raise|delts||D|i|4|Unilateral|Hold a post and lean away with a dumbbell in your free hand;Raise the dumbbell out to shoulder height;Lower slowly|Side of the shoulder
+Kettlebell Halo|delts|abs|K|i|2|Mobility|Hold a kettlebell upside down by the horns at your chest;Circle it around your head;Reverse direction each set|Shoulders and upper back
+Turkish Get-Up|delts|abs,glutes|K|c|2|Unilateral|Lie down holding a kettlebell straight up;Stand up step by step, keeping the bell locked out overhead;Reverse the steps to lie back down|Shoulder stability, abs and hips
+Smith Machine Shrug|traps|forearms|S|i|4||Stand in front of a Smith bar at mid-thigh;Shrug straight up toward your ears;Pause, then lower|Upper traps
+Cable Shrug|traps||C|i|4||Hold a bar at a low cable;Shrug straight up;Lower into a full stretch|Upper traps
+Farmer's Carry|traps|forearms,abs|D|c|3|Hold,Grip|Pick up heavy dumbbells at your sides;Walk with short, controlled steps, shoulders back;Keep going for time|Traps, grip and abs
+Kettlebell High Pull|traps|delts,glutes|K|c|3|Explosive|Hinge with a kettlebell between your feet;Drive your hips and pull it to chest height, elbows high;Lower under control|Traps and upper back
+Concentration Curl|biceps||D|i|4|Unilateral|Sit with your elbow braced on your inner thigh;Curl the dumbbell up;Lower to a full stretch|Biceps
+Spider Curl|biceps||D|i|4||Lie chest-down on an incline bench, arms hanging;Curl the dumbbells up;Lower to straight arms|Biceps, especially at the top
+Zottman Curl|biceps|forearms|D|i|3||Curl up with palms facing up;Turn your palms down at the top;Lower slowly with palms down|Biceps and forearms
+Drag Curl|biceps||B|i|3||Hold the bar against your thighs;Curl it up your body, letting your elbows move back;Lower the same way|Biceps
+Machine Bicep Curl|biceps||M|i|4||Set the seat so your elbows line up with the pivot;Curl the handles up;Lower slowly|Biceps
+Band Curl|biceps||R|i|3||Stand on a band holding the ends;Curl up with elbows at your sides;Lower slowly|Biceps
+Rope Hammer Curl|biceps|forearms|C|i|3||Hold a rope at a low cable, palms facing each other;Curl up with elbows at your sides;Lower slowly|Biceps and outer forearm
+Kettlebell Curl|biceps|forearms|K|i|3||Hold a kettlebell by the horns;Curl it to your chest;Lower slowly|Biceps
+TRX Bicep Curl|biceps||T|i|3|Calisthenics|Lean back holding the handles, palms up;Curl your hands toward your forehead;Lower slowly|Biceps
+Cross-Body Hammer Curl|biceps|forearms|D|i|3||Hold dumbbells with palms facing in;Curl one across your body toward the opposite shoulder;Lower and alternate|Biceps and outer forearm
+Dumbbell Kickback|triceps||D|i|3||Hinge forward with your upper arm parallel to your torso;Straighten your elbow until your arm is in line with your body;Lower slowly|Triceps
+Cable Kickback|triceps||C|i|4|Unilateral|Hinge toward a low cable, upper arm by your side;Straighten your elbow;Return slowly|Triceps
+JM Press|triceps|chest|B|c|4||Lie on a bench with a close grip;Lower the bar toward your chin by bending the elbows and letting them drift forward;Press back up|Triceps
+Dip Machine|triceps|chest|M|c|4||Sit in the machine with handles at your sides;Press down until your arms are straight;Return slowly|Triceps
+Parallel Bar Dip|triceps|chest,delts|W|c|4|Calisthenics|Support yourself on parallel bars, torso upright;Lower until your elbows reach about 90°;Press back up|Triceps
+Band Pushdown|triceps||R|i|3||Anchor a band high and hold it at chest level;Push down until your arms are straight;Return slowly|Triceps
+Single-Arm Overhead Cable Extension|triceps||C|i|5|Unilateral|Face away from a low cable, handle behind your head;Extend your arm up until straight;Lower into a deep stretch|Triceps, especially the long head
+Smith Machine Close-Grip Bench Press|triceps|chest|S|c|3||Grip the Smith bar about shoulder-width;Lower to your lower chest, elbows tucked;Press up|Triceps
+Reverse Wrist Curl|forearms||D|i|4||Rest your forearms on your thighs, palms down;Lift the backs of your hands up;Lower slowly|Outer forearm
+Plate Pinch|forearms||P|i|-|Hold,Grip|Pinch two plates together smooth side out;Stand tall and hold;Keep going for time|Fingers and forearms
+Wrist Roller|forearms||P|i|3|Grip|Hold the roller at arm's length;Roll the weight up by turning your wrists;Roll it back down slowly|Forearms
+Sissy Squat|quads||W|i|4|Calisthenics|Hold something for balance and rise onto your toes;Lean back and let your knees travel forward as you lower;Rise back up|Quads, especially just above the knee
+Pistol Squat|quads|glutes|W|c|3|Calisthenics,Unilateral|Stand on one leg, the other held out in front;Squat down as low as you can control;Stand back up|Quads and glutes of the standing leg
+Bodyweight Squat|quads|glutes|W|c|2|Calisthenics,Beginner|Feet shoulder-width apart;Sit down to at least parallel, chest up;Stand back up|Quads and glutes
+Jump Squat|quads|glutes,calves|W|c|2|Explosive,Calisthenics|Squat to about parallel;Jump as high as you can;Land softly and go straight into the next rep|Quads and glutes
+Step-Up|quads|glutes|D|c|3|Unilateral|Hold dumbbells and face a box;Step up, driving through your front foot;Step down slowly|Quads and glutes of the front leg
+Reverse Lunge|quads|glutes|D|c|4|Unilateral|Hold dumbbells at your sides;Step back and lower until both knees are near 90°;Drive through your front foot to stand|Quads and glutes of the front leg
+Kettlebell Front Rack Squat|quads|glutes,abs|K|c|4||Hold kettlebells racked at your shoulders;Squat down with your chest up;Stand up through your whole foot|Quads, with abs working hard
+Zercher Squat|quads|glutes,back|B|c|4||Hold the bar in the crook of your elbows;Squat down with your chest up;Stand up|Quads and upper back
+Box Squat|quads|glutes,hams|B|c|4||Set a box behind you at about knee height;Sit back to the box with the bar on your back, pause;Drive up from the box|Quads, glutes and hamstrings
+Belt Squat|quads|glutes|M|c|5||Attach the belt and stand on the platform;Squat down as deep as you can control;Stand up|Quads, with no load on your spine
+Single-Leg Leg Press|quads|glutes|M|c|4|Unilateral|Place one foot in the middle of the platform;Lower until your knee is deeply bent;Press back up|Quads of the working leg
+Smith Machine Split Squat|quads|glutes|S|c|4|Unilateral|Stand in a long split stance under the Smith bar;Lower until your back knee nearly touches the floor;Drive up through your front foot|Quads and glutes of the front leg
+Wall Sit|quads||W|i|-|Hold,Calisthenics,Beginner|Lean your back against a wall;Slide down until your thighs are parallel to the floor;Hold for time|Quads
+Single-Leg Leg Extension|quads||M|i|4|Unilateral|Set the machine for one leg;Straighten your leg fully;Lower slowly|Front of the thigh
+Box Jump|quads|glutes,calves|W|c|2|Explosive,Calisthenics|Stand facing a sturdy box;Swing your arms and jump onto it, landing softly;Step down and reset|Quads and glutes
+Cossack Squat|adductors|quads,glutes|W|c|3|Mobility,Unilateral,Calisthenics|Take a very wide stance;Shift your weight to one side and sit down over that foot, other leg straight;Push back to the middle and switch sides|Inner thigh of the straight leg, quads of the bent leg
+Lateral Lunge|adductors|quads,glutes|D|c|3|Unilateral|Hold a dumbbell at your chest;Step wide to one side and sit back over that foot;Push back to standing|Inner thighs and glutes
+Stiff-Leg Deadlift|hams|glutes,lowerback|B|c|5||Stand with nearly straight legs holding the bar;Hinge forward with a flat back until your hamstrings stretch hard;Stand back up|Hamstrings
+Single-Leg Romanian Deadlift|hams|glutes|D|c|4|Unilateral|Hold a dumbbell and stand on one leg;Hinge forward, free leg reaching back, until the standing hamstring stretches;Return to standing|Hamstring and glute of the standing leg
+Kettlebell Romanian Deadlift|hams|glutes|K|c|4||Hold a kettlebell in front of your thighs;Hinge back with a flat back until your hamstrings stretch;Stand by pushing your hips forward|Hamstrings and glutes
+Glute-Ham Raise|hams|glutes|M|i|5||Lock your ankles in a glute-ham developer;Lower your torso until your body is straight;Curl yourself back up with your hamstrings|Hamstrings
+Slider Leg Curl|hams|glutes|W|i|3|Calisthenics|Lie on your back with heels on sliders or a towel, hips raised;Slide your heels out until your legs are nearly straight;Curl them back in|Hamstrings
+Standing Single-Leg Curl|hams||M|i|4|Unilateral|Stand at the machine with the pad behind your ankle;Curl your heel up;Lower slowly|Hamstring of the working leg
+Band Good Morning|hams|glutes|R|c|2||Stand on a band with the top looped behind your neck;Hinge forward with a flat back;Stand back up|Hamstrings and glutes
+Glute Bridge|glutes|hams|W|i|2|Calisthenics,Beginner|Lie on your back, feet flat;Drive your hips up until your body is straight from knees to shoulders;Lower slowly|Glutes
+Single-Leg Glute Bridge|glutes|hams|W|i|3|Unilateral,Calisthenics|Lie on your back with one foot planted and the other leg raised;Drive your hips up;Lower slowly|Glute of the working leg
+Barbell Glute Bridge|glutes|hams|B|c|3||Lie on the floor with a padded bar over your hips;Drive your hips up;Lower slowly|Glutes
+Smith Machine Hip Thrust|glutes|hams|S|c|4||Set a bench behind you and the Smith bar over your hips;Drive your hips up to full extension;Lower slowly|Glutes
+Machine Hip Thrust|glutes|hams|M|c|4||Set the pad over your hips;Drive your hips up;Pause and lower|Glutes
+Frog Pump|glutes||W|i|2|Beginner|Lie on your back with the soles of your feet together, knees out;Thrust your hips up;Lower and repeat quickly|Glutes
+Band Lateral Walk|glutes||R|i|2|Beginner|Place a band above your knees and sit into a half squat;Step sideways keeping tension on the band;Walk back the other way|Side of the glutes
+Kettlebell Sumo Deadlift|glutes|adductors,quads|K|c|3||Stand wide with a kettlebell between your feet;Squat down and grab it with a flat back;Stand up, squeezing your glutes|Glutes and inner thighs
+Donkey Kick|glutes||W|i|2|Calisthenics,Beginner|Start on hands and knees;Kick one leg up with the knee bent, sole toward the ceiling;Lower slowly|Glutes
+Fire Hydrant|glutes||W|i|1|Beginner|Start on hands and knees;Lift one knee out to the side;Lower slowly|Side of the glutes
+Curtsy Lunge|glutes|quads,adductors|D|c|3|Unilateral|Hold dumbbells at your sides;Step one leg back and across behind the other;Push back to standing|Glutes and inner thigh
+Cable Hip Abduction|glutes||C|i|3|Unilateral|Strap a low cable to your outside ankle;Swing your leg out to the side;Return slowly|Side of the glutes
+Reverse Hyperextension|glutes|hams,lowerback|M|i|3||Lie face down on the machine with your hips at the edge;Raise your legs until they are in line with your body;Lower slowly|Glutes and hamstrings
+Trap Bar Deadlift|glutes|quads,hams,traps|B|c|4||Stand inside the trap bar and grip the handles;Push the floor away and stand tall;Lower with a flat back|Glutes, quads and hamstrings
+Hip Adduction Machine|adductors||M|i|4||Sit with the pads on the inside of your knees;Squeeze your knees together;Open slowly|Inner thighs
+Copenhagen Plank|adductors|obliques|W|i|-|Hold,Calisthenics|Lie on your side with your top foot on a bench;Lift your hips so your body is straight;Hold for time|Inner thigh of the top leg
+Cable Hip Adduction|adductors||C|i|3|Unilateral|Strap a low cable to your inside ankle;Sweep your leg across your body;Return slowly|Inner thigh
+Smith Machine Calf Raise|calves||S|i|4||Stand on a block under the Smith bar;Lower your heels into a stretch;Rise as high as you can|Calves
+Single-Leg Calf Raise|calves||D|i|4|Unilateral|Stand on one foot on a step, holding a dumbbell;Lower your heel into a deep stretch;Rise as high as you can|Calf of the working leg
+Donkey Calf Raise|calves||M|i|5||Bend at the hips with the pad on your lower back;Lower your heels into a deep stretch;Rise onto your toes|Calves, in a strong stretch
+Bodyweight Calf Raise|calves||W|i|2|Calisthenics,Beginner|Stand on a step with your heels hanging off;Lower into a stretch;Rise onto your toes|Calves
+Tibialis Raise|calves||W|i|3|Beginner|Lean your back against a wall, heels out in front;Lift your toes toward your shins;Lower slowly|Front of the shins
+Plank|abs|obliques|W|i|-|Hold,Calisthenics,Beginner|Rest on your forearms and toes;Keep your body straight from head to heels;Hold for time|Abs
+Side Plank|obliques|abs|W|i|-|Hold,Calisthenics|Rest on one forearm with your feet stacked;Lift your hips so your body is straight;Hold for time|Obliques on the lower side
+Hollow Body Hold|abs||W|i|-|Hold,Calisthenics|Lie on your back with arms overhead;Lift your shoulders and legs, pressing your lower back down;Hold for time|Abs
+Dead Bug|abs||W|i|2|Beginner|Lie on your back with arms up and knees bent at 90°;Lower one arm and the opposite leg toward the floor;Return and switch sides|Deep abs
+Crunch|abs||W|i|2|Calisthenics,Beginner|Lie on your back, knees bent;Curl your shoulders off the floor;Lower slowly|Upper abs
+Reverse Crunch|abs||W|i|3|Calisthenics|Lie on your back with knees bent over your hips;Curl your hips up off the floor;Lower slowly|Lower abs
+Bicycle Crunch|obliques|abs|W|i|2|Calisthenics|Lie on your back with hands by your head;Bring one elbow toward the opposite knee as the other leg extends;Alternate sides|Obliques
+Russian Twist|obliques|abs|P|i|2||Sit leaning back holding a plate, feet up or down;Rotate to one side;Rotate to the other side|Obliques
+Cable Woodchopper|obliques|abs|C|i|3|Unilateral|Stand side-on to a high cable holding the handle with both hands;Pull it down and across your body, rotating your torso;Return slowly|Obliques
+Pallof Press|obliques|abs|C|i|3|Unilateral|Stand side-on to a chest-height cable holding the handle at your chest;Press it straight out without letting your torso rotate;Bring it back|Obliques and abs resisting rotation
+Hanging Knee Raise|abs||W|i|3|Calisthenics,Beginner|Hang from a bar;Bring your knees up to your chest;Lower slowly without swinging|Lower abs
+Toes-to-Bar|abs|back|W|i|4|Calisthenics|Hang from a bar;Raise your toes to the bar, keeping your legs as straight as you can;Lower under control|Abs and hip flexors
+L-Sit|abs|triceps|W|i|-|Hold,Calisthenics|Support yourself on parallel bars or the floor;Lift your legs straight out in front;Hold for time|Abs and hip flexors
+Dragon Flag|abs||W|i|4|Calisthenics|Lie on a bench and grip it behind your head;Lift your body up onto your shoulders, legs straight;Lower slowly as one straight line|Abs
+V-Up|abs||W|i|3|Calisthenics|Lie flat with arms overhead;Lift your arms and legs to meet over your hips;Lower slowly|Abs
+Mountain Climber|abs|delts|W|i|1|Calisthenics,Explosive|Start in a push-up position;Drive your knees toward your chest one at a time;Keep a steady fast pace|Abs and shoulders
+Weighted Decline Sit-Up|abs||P|i|3||Hook your feet on a decline bench and hold a plate at your chest;Curl up until your torso is upright;Lower slowly|Abs
+Dumbbell Side Bend|obliques||D|i|3||Stand holding a dumbbell in one hand;Bend sideways toward it;Return to upright using your opposite side|Obliques on the opposite side
+Medicine Ball Slam|abs|delts,back|A|c|1|Explosive|Lift the ball overhead;Slam it into the floor as hard as you can;Catch it and repeat|Abs and shoulders
+Kettlebell Windmill|obliques|delts,hams|K|i|2|Mobility|Press a kettlebell overhead and turn your feet slightly away;Hinge sideways, sliding your free hand down your leg;Return to standing|Obliques and shoulder stability
+Doorway Chest Stretch|chest|delts|W|s|-|Mobility|Place your forearms on a door frame at shoulder height;Step through until you feel a stretch across your chest;Hold, breathing slowly|Chest and front shoulders
+Cross-Body Shoulder Stretch|delts||W|s|-|Mobility|Bring one arm across your chest;Pull it closer with your other hand at the elbow;Hold and switch sides|Back of the shoulder
+Overhead Triceps Stretch|triceps||W|s|-|Mobility|Reach one hand down your back;Gently push the elbow back with your other hand;Hold and switch sides|Triceps
+Wall Biceps Stretch|biceps|chest|W|s|-|Mobility|Place your palm on a wall behind you at shoulder height, arm straight;Turn your body away from the wall;Hold and switch sides|Biceps and front shoulder
+Kneeling Lat Stretch|back||W|s|-|Mobility|Kneel and place your hands on a bench in front of you;Sink your chest toward the floor;Hold|Lats and armpits
+Child's Pose|back|lowerback|W|s|-|Yoga,Mobility|Kneel and sit back on your heels;Reach your arms forward along the floor;Hold, breathing into your back|Lats and lower back
+Cat-Cow|lowerback|abs|W|s|-|Yoga,Mobility|Start on hands and knees;Round your back up, then let it sag as you lift your head;Move slowly between the two|Whole spine
+Cobra Stretch|abs|lowerback|W|s|-|Yoga,Mobility|Lie face down with hands under your shoulders;Press your chest up, hips on the floor;Hold|Abs and front of the hips
+Standing Quad Stretch|quads||W|s|-|Mobility|Stand on one leg and hold your other ankle behind you;Pull your heel toward your glute, knees together;Hold and switch sides|Front of the thigh
+Couch Stretch|quads|abs|W|s|-|Mobility|Kneel with one shin up against a wall or couch;Step the other foot forward and lift your chest;Hold and switch sides|Quads and hip flexors
+Kneeling Hip Flexor Stretch|quads|abs|W|s|-|Mobility|Kneel on one knee with the other foot in front;Squeeze your back glute and shift your hips forward;Hold and switch sides|Front of the hip on the kneeling side
+Standing Hamstring Stretch|hams||W|s|-|Mobility|Put one heel on a low step, leg straight;Hinge forward with a flat back;Hold and switch sides|Back of the thigh
+Seated Forward Fold|hams|lowerback|W|s|-|Yoga,Mobility|Sit with legs straight out;Hinge forward reaching for your feet;Hold|Hamstrings and lower back
+Pigeon Pose|glutes||W|s|-|Yoga,Mobility|From hands and knees, bring one shin forward across your body;Slide the back leg straight back and lower your hips;Hold and switch sides|Glute of the front leg
+Figure-Four Stretch|glutes||W|s|-|Mobility|Lie on your back and cross one ankle over the other knee;Pull the bottom leg toward your chest;Hold and switch sides|Glute of the crossed leg
+Butterfly Stretch|adductors||W|s|-|Mobility|Sit with the soles of your feet together;Let your knees drop and lean forward gently;Hold|Inner thighs
+Frog Stretch|adductors||W|s|-|Mobility|Kneel with knees wide and shins parallel;Sink your hips back toward your heels;Hold|Inner thighs
+Wall Calf Stretch|calves||W|s|-|Mobility|Hands on a wall, one foot back with heel down;Lean forward, back leg straight;Hold and switch sides|Calf of the back leg
+Neck Side Stretch|traps||W|s|-|Mobility|Sit tall and tilt your ear toward one shoulder;Rest your hand on your head for light pressure;Hold and switch sides|Side of the neck and upper traps
+Wrist Flexor Stretch|forearms||W|s|-|Mobility|Hold one arm straight out, palm up;Pull your fingers back with your other hand;Hold and switch sides|Inner forearm
+Open Book Rotation|back|chest|W|s|-|Mobility|Lie on your side with knees bent and arms together in front;Open your top arm across to the other side, following it with your eyes;Return and repeat|Upper back and chest
+Downward Dog|hams|calves,delts|W|s|-|Yoga,Mobility|From hands and knees, lift your hips up and back;Press your heels toward the floor;Hold|Hamstrings, calves and shoulders
+Supine Spinal Twist|obliques|lowerback|W|s|-|Yoga,Mobility|Lie on your back and drop both knees to one side;Keep your shoulders on the floor;Hold and switch sides|Obliques and lower back
+World's Greatest Stretch|glutes|hams,quads|W|s|-|Mobility|Step into a deep lunge with both hands inside the front foot;Rotate and reach your inside arm to the ceiling;Return and switch sides|Hips, hamstrings and upper back`.split('\n').forEach(l=>{const [n,m,s,e,t,r,tg,st,fe]=l.split('|');LIB.push({id:slug(n),name:n,m,sec:s?s.split(','):[],eq:e,t,x:tg?tg.split(','):[],_r:r==='-'?0:+r,_h:{steps:st.split(';'),feel:fe}})});
+// Extra search tags for the original exercises
+{const X={Calisthenics:'pull-up chin-up push-up weighted-dip nordic-curl hanging-leg-raise ab-wheel-rollout decline-crunch back-extension',Unilateral:'one-arm-dumbbell-row bulgarian-split-squat walking-lunge cable-lateral-raise bayesian-cable-curl cable-glute-kickback',Beginner:'goblet-squat machine-chest-press lat-pulldown leg-press seated-cable-row push-up'};
+ LIB.forEach(e=>{e.x=e.x||[];for(const k in X)if(X[k].split(' ').includes(e.id))e.x.push(k)})}
+const TAGS=['Stretch','Calisthenics','Bodyweight','Barbell','Dumbbell','Kettlebell','Cable','Machine','Smith Machine','Band','Plate','TRX','Medicine Ball','Home','Compound','Isolation','Unilateral','Explosive','Hold','Mobility','Yoga','Grip','Beginner'];
+function tagsOf(e){const t=new Set(e.x||[]);t.add(EQ[e.eq]||'Other');if(e.eq==='S')t.add('Machine');t.add(e.t==='s'?'Stretch':e.t==='c'?'Compound':'Isolation');if(e.t==='s'||'WDKRTA'.includes(e.eq))t.add('Home');return [...t]}
+const isTimed=e=>e.t==='s'||(e.x||[]).includes('Hold');
+const uR=id=>isTimed(ex(id))?'sec':'reps';
 const LIBM=Object.fromEntries(LIB.map(e=>[e.id,e]));
 // Target score 1-5: how well the lift loads its main muscle. Weighs load in the stretched position, stability
 // (so the muscle, not balance, is the limit), full range of motion and how much fatigue it costs per useful set.
 const RATE=Object.fromEntries(`barbell-bench-press 4,incline-barbell-bench-press 4,dumbbell-bench-press 4,incline-dumbbell-press 5,machine-chest-press 4,smith-machine-incline-press 4,weighted-dip 4,push-up 3,cable-fly 4,low-to-high-cable-fly 3,pec-deck 4,dumbbell-fly 3,pull-up 4,chin-up 4,lat-pulldown 4,close-grip-lat-pulldown 4,barbell-row 4,chest-supported-row 5,one-arm-dumbbell-row 4,seated-cable-row 4,t-bar-row 4,machine-row 4,straight-arm-pulldown 3,dumbbell-pullover 3,rack-pull 2,deadlift 3,overhead-press 4,seated-dumbbell-shoulder-press 4,machine-shoulder-press 4,lateral-raise 4,cable-lateral-raise 5,machine-lateral-raise 5,rear-delt-fly 3,reverse-pec-deck 4,face-pull 3,cable-upright-row 4,barbell-shrug 4,dumbbell-shrug 4,barbell-curl 4,ez-bar-curl 4,dumbbell-curl 4,incline-dumbbell-curl 5,hammer-curl 3,preacher-curl 4,cable-curl 4,bayesian-cable-curl 5,close-grip-bench-press 3,skull-crusher 4,cable-pushdown 4,overhead-cable-extension 5,overhead-dumbbell-extension 4,back-squat 5,front-squat 5,hack-squat 5,pendulum-squat 5,smith-machine-squat 4,leg-press 4,bulgarian-split-squat 4,walking-lunge 3,goblet-squat 3,leg-extension 4,romanian-deadlift 5,dumbbell-romanian-deadlift 4,good-morning 3,seated-leg-curl 5,lying-leg-curl 4,nordic-curl 4,back-extension 3,hip-thrust 4,sumo-deadlift 3,hip-abduction-machine 3,cable-glute-kickback 3,standing-calf-raise 4,seated-calf-raise 4,leg-press-calf-raise 4,cable-crunch 4,hanging-leg-raise 4,ab-wheel-rollout 4,machine-crunch 4,decline-crunch 3,wrist-curl 4,reverse-curl 3`.split(',').map(x=>{const [k,v]=x.split(' ');return [k,+v]}));
+LIB.forEach(e=>{if(e._r)RATE[e.id]=e._r});
 function usage(){const u={};state.sessions.forEach(s=>{const seen=new Set();s.ex.forEach(e=>{if(work(e).length&&!seen.has(e.exId)){seen.add(e.exId);u[e.exId]=(u[e.exId]||0)+1}})});return u}
 const effEx=(d,it)=>(state.pre&&state.pre[d.id]&&state.pre[d.id][it.id])||it.exId;
 
@@ -611,8 +800,8 @@ const FOCUS={
  power:{name:'Power',blurb:'Athletic muscle. Explosive main lifts and higher-rep accessories, with weight and reps both climbing.',c:[5,8,2,150],i:[8,15,1,75],cue:'Drive each rep up fast, lower it under control, and end the set when the speed drops.',rule:'Reps climb to the top of a wider range. Weight goes up when every set gets there, or sooner if your first set beats it by 2.'}
 };
 const FO=()=>FOCUS[state.settings.focus]||FOCUS.power;
-const focusCfg=e=>{const a=FO()[e.t==='c'?'c':'i'];return {min:a[0],max:a[1],rir:a[2],rest:a[3]}};
-const defCfg=e=>({sets:3,...focusCfg(e),rest:state.settings.rest[e.t==='c'?'c':'i']});
+const focusCfg=e=>{if(e.t==='s')return {min:20,max:30,rir:0,rest:15};if(isTimed(e))return {min:20,max:45,rir:2,rest:60};const a=FO()[e.t==='c'?'c':'i'];return {min:a[0],max:a[1],rir:a[2],rest:a[3]}};
+const defCfg=e=>isTimed(e)?{sets:e.t==='s'?2:3,...focusCfg(e)}:({sets:3,...focusCfg(e),rest:state.settings.rest[e.t==='c'?'c':'i']});
 
 /* ---------- dates ---------- */
 const sod=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime()};
@@ -634,6 +823,11 @@ function lastN(exId,k){const out=[];for(let i=state.sessions.length-1;i>=0&&out.
 function suggest(exId,c){
  const e=ex(exId),L=lastFor(exId),n=c.sets,F=state.settings.focus||'power',st=incOf(e);
  const step=(top,k,size=st)=>fromD(Math.max(size,Math.round((toD(top)+size*k)/size)*size));
+ if(e.t==='s')return {kind:'stretch',w:null,reps:Array(n).fill(c.max),text:'Ease in until you feel a gentle pull, then hold and breathe slowly. Tension is fine; pain is not.'};
+ if(isTimed(e)){if(!L)return {kind:'new',w:null,reps:Array(n).fill(c.min),text:`First time: hold about ${c.min} seconds per set and stop before your form breaks.`};
+  const hs=work(L.en),ht=Math.max(...hs.map(x=>x.w||0));
+  if(hs.length>=n&&hs.slice(0,n).every(x=>x.r>=c.max))return {kind:'up',w:ht>0?step(ht,1):null,reps:Array(n).fill(c.min),text:ht>0?`Held ${c.max}s on every set. Add weight (${fw(step(ht,1))} ${U()}) and build the time back up.`:`Held ${c.max}s on every set. Add weight or move to a harder version.`,L};
+  const hr=Array.from({length:n},(_,i)=>Math.min(c.max,(hs[i]||hs[hs.length-1]).r+5));return {kind:'beat',w:ht||null,reps:hr,text:`Hold 5 seconds longer per set: ${hr.join(' / ')} s.`,L}}
  if(!L)return {kind:'new',w:null,reps:Array(n).fill(c.max),text:`First time: pick a weight you could lift about ${c.max+c.rir} times and stop at ${c.max}.`};
  const topOf=en=>{const ws=work(en),t=Math.max(...ws.map(x=>x.w||0));return {t,S:ws.filter(x=>(x.w||0)===t)}};
  const {t:top,S}=topOf(L.en),full=S.length>=n,first=S.slice(0,n);
@@ -666,7 +860,7 @@ function suggest(exId,c){
 function bestE1(exId,cur){let b=0;const scan=s=>s.ex.forEach(en=>{if(en.exId===exId)work(en).forEach(x=>{b=Math.max(b,e1(x.w,x.r))})});state.sessions.forEach(scan);if(cur)scan(cur);return b}
 // Working sets per muscle in a week. Direct = the muscle is the exercise's main target; helper = it assists.
 function weekVol(ws,helper){const we=addD(ws,7),v={};Object.keys(MUS).forEach(k=>v[k]=0);const ss=state.sessions.filter(s=>s.start>=ws&&s.start<we);if(state.cur&&state.cur.start>=ws&&state.cur.start<we)ss.push(state.cur);
- ss.forEach(s=>s.ex.forEach(en=>{const e=ex(en.exId),n=work(en).length;if(!n)return;if(helper)e.sec.forEach(m=>v[m]+=n);else v[e.m]+=n}));return v}
+ ss.forEach(s=>s.ex.forEach(en=>{const e=ex(en.exId),n=work(en).length;if(!n||e.t==='s')return;if(helper)e.sec.forEach(m=>v[m]+=n);else v[e.m]+=n}));return v}
 /* Weekly set guideline (loose): about 9 direct sets for muscles a plan's main lifts train (primary), about 6 for the rest
    (secondary), spread over the week's sessions, e.g. 3+3+3 or 4-5 twice. */
 /* Set guideline, per workout: about 9 sets for the session's primary muscle, split over 2-3 exercises
@@ -675,13 +869,13 @@ const GL={lo:6,hi:9};
 const perWeek=p=>p.perWeek||p.days.length;
 function dayPrimary(d){if(!d||!d.items.length)return null;if(d.primary&&d.items.some(it=>ex(it.exId).m===d.primary))return d.primary;
  const c=d.items.find(it=>ex(it.exId).t==='c');if(c)return ex(c.exId).m;const n={};d.items.forEach(it=>{const m=ex(it.exId).m;n[m]=(n[m]||0)+it.sets});return Object.keys(n).sort((a,b)=>n[b]-n[a])[0]}
-function dayMus(d){const pm=dayPrimary(d),o={};d.items.forEach(it=>{const m=ex(it.exId).m;(o[m]=o[m]||[]).push(it)});
+function dayMus(d){const pm=dayPrimary(d),o={};d.items.forEach(it=>{if(ex(it.exId).t==='s')return;const m=ex(it.exId).m;(o[m]=o[m]||[]).push(it)});
  return Object.entries(o).map(([m,its])=>({m,its,tot:its.reduce((a,it)=>a+it.sets,0),t:m===pm?GL.hi:GL.lo,pri:m===pm})).sort((a,b)=>b.pri-a.pri)}
 function splitSets(total,n){const out=[];let left=total;for(let i=0;i<n;i++){const v=Math.round(left/(n-i));out.push(v);left-=v}return out.map(v=>Math.max(n>1?2:1,Math.min(5,v))).sort((a,b)=>b-a)}
 function balancePlan(p){let changed=0;p.days.forEach(d=>dayMus(d).forEach(g=>{const sp=splitSets(g.t,g.its.length);g.its.forEach((it,i)=>{if(it.sets!==sp[i]){it.sets=sp[i];changed++}})}));return changed}
 // Sets a plan calls for per muscle in a week (direct sets x how often each workout runs).
 function planWeek(p){const t={};Object.keys(MUS).forEach(m=>t[m]=0);if(!p||!p.days.length)return t;const mult=perWeek(p)/p.days.length;
- p.days.forEach(d=>d.items.forEach(it=>{t[ex(it.exId).m]+=it.sets*mult}));Object.keys(t).forEach(m=>t[m]=Math.round(t[m]));return t}
+ p.days.forEach(d=>d.items.forEach(it=>{if(ex(it.exId).t!=='s')t[ex(it.exId).m]+=it.sets*mult}));Object.keys(t).forEach(m=>t[m]=Math.round(t[m]));return t}
 function applyFocus(p){p.days.forEach(d=>d.items.forEach(it=>Object.assign(it,focusCfg(ex(it.exId)))))}
 const sstats=s=>{let sets=0,vol=0,prs=0;s.ex.forEach(en=>work(en).forEach(x=>{sets++;vol+=(x.w||0)*x.r;if(x.pr)prs++}));return {sets,vol,prs}};
 const activePlan=()=>state.plans.find(p=>p.id===state.active)||null;
@@ -731,7 +925,7 @@ V.train=()=>{
  if(p&&p.days.length){
   const nd=nextDay(p),d=(ui.pick&&p.days.find(x=>x.id===ui.pick))||nd,picked=d!==nd,sets=d.items.reduce((a,i)=>a+i.sets,0);
   b+=`<div class="card next" style="margin-top:${b?12:4}px"><div class="pl">${picked?'Chosen':'Next up'} · ${esc(p.name)}${picked?` · <button class="lnk" data-a="unpick" style="min-height:0;font-size:14px">next up is ${esc(nd.name)}</button>`:''}</div><div class="day">${esc(d.name)}</div><div class="meta">${d.items.length} exercises · ${sets} sets · about ${estMin(d.items)} min</div>
-  ${d.items.length?`<ul class="items">${d.items.map(it=>{const xid=effEx(d,it),sw=xid!==it.exId,sg=suggest(xid,it);return `<li>${swipeWrap(xid,`<button class="irow swf" data-a="pick" data-m="preswap" data-id="${it.id}" data-day="${d.id}" data-x="${esc(xid)}" aria-label="Swap ${esc(ex(xid).name)}"><span class="n">${esc(ex(xid).name)}${sw?'<span class="swt">Swapped</span>':''}</span>${sg.kind==='up'?`<span class="upt">${ic('up')}${fw(sg.w)}</span>`:''}<span class="sx">${it.sets} × ${it.min}–${it.max}</span>${ic('rep','swi')}</button>`)}</li>`}).join('')}</ul><p class="mut sm" style="margin:-8px 0 14px">Tap an exercise to swap it. Swipe it left to see how to do it.${state.pre&&state.pre[d.id]&&Object.keys(state.pre[d.id]).length?` <button class="lnk" data-a="unswapall" data-day="${d.id}" style="min-height:0;font-size:14px">Undo swaps</button>`:''}</p>`:`<p class="mut">This day has no exercises yet.</p>`}
+  ${d.items.length?`<ul class="items">${d.items.map(it=>{const xid=effEx(d,it),sw=xid!==it.exId,sg=suggest(xid,it);return `<li>${swipeWrap(xid,`<button class="irow swf" data-a="pick" data-m="preswap" data-id="${it.id}" data-day="${d.id}" data-x="${esc(xid)}" aria-label="Swap ${esc(ex(xid).name)}"><span class="n">${esc(ex(xid).name)}${sw?'<span class="swt">Swapped</span>':''}</span>${sg.kind==='up'?`<span class="upt">${ic('up')}${fw(sg.w)}</span>`:''}<span class="sx">${it.sets} × ${it.min}–${it.max}${isTimed(ex(xid))?'s':''}</span>${ic('rep','swi')}</button>`)}</li>`}).join('')}</ul><p class="mut sm" style="margin:-8px 0 14px">Tap an exercise to swap it. Swipe it left to see how to do it.${state.pre&&state.pre[d.id]&&Object.keys(state.pre[d.id]).length?` <button class="lnk" data-a="unswapall" data-day="${d.id}" style="min-height:0;font-size:14px">Undo swaps</button>`:''}</p>`:`<p class="mut">This day has no exercises yet.</p>`}
   <button class="btn pri" data-a="start" data-d="${d.id}">Start ${esc(d.name)}</button></div>
   <div class="sec"><h2>Other days</h2></div>${dayPicker(p,d.id,false)}`;
  }else b+=`<div class="card empty"><b>No active plan</b>Build one from a template in a minute, or log a freestyle session.<div class="two" style="margin-top:16px"><button class="btn" data-a="start" data-d="">Freestyle</button><button class="btn pri" data-a="newplan">Create plan</button></div></div>`;
@@ -746,23 +940,23 @@ V.train=()=>{
 
 /* ---------- session ---------- */
 function stp(tg,f,val,lab,mode){return `<div class="stp"><button data-a="step" data-tg="${tg}" data-f="${f}" data-d="-1" aria-label="Decrease ${lab}">${ic('minus')}</button><label><input class="numin" id="in-${f}-${tg}" data-tg="${tg}" data-f="${f}" inputmode="${mode}" value="${val}" placeholder="0" autocomplete="off" aria-label="${f==='w'?'Weight':'Reps'}"><span class="lab">${lab}</span></label><button data-a="step" data-tg="${tg}" data-f="${f}" data-d="1" aria-label="Increase ${lab}">${ic('plus')}</button></div>`}
-function editor(tg,o,label){return `<div class="edh"><b>${label}</b><button class="chip ${o.warm?'on':''}" data-a="warm" data-tg="${tg}">Warm-up</button></div>
- ${stp(tg,'w',o.w==null?'':fw(o.w),U(),'decimal')}${stp(tg,'r',o.r??'','reps','numeric')}
- <div class="rirs"><span>RIR</span>${[0,1,2,3,4].map(n=>`<button class="${o.rir===n?'on':''}" data-a="rir" data-tg="${tg}" data-v="${n}">${n===4?'4+':n}</button>`).join('')}</div>`}
-const srow=(en,x,k)=>`<button class="srow" data-a="editset" data-e="${en.id}" data-s="${x.id}"><span class="k">${x.warm?'W':k}</span><span>${fw(x.w)||0}<span class="u">${U()}</span></span><span>${x.r}<span class="u">reps</span></span><span class="k">${x.rir!=null?'RIR '+(x.rir>=4?'4+':x.rir):''}</span><span class="ck">${x.pr?'<span class="pr">PR</span>':ic('check')}</span></button>`;
+function editor(tg,o,label){const e=tgEx(tg),S=e.t==='s';return `<div class="edh"><b>${S?label.replace('Set','Hold'):label}</b>${S?'':`<button class="chip ${o.warm?'on':''}" data-a="warm" data-tg="${tg}">Warm-up</button>`}</div>
+ ${S?'':stp(tg,'w',o.w==null?'':fw(o.w),U(),'decimal')}${stp(tg,'r',o.r??'',isTimed(e)?'sec':'reps','numeric')}
+ ${S?'':`<div class="rirs"><span>RIR</span>${[0,1,2,3,4].map(n=>`<button class="${o.rir===n?'on':''}" data-a="rir" data-tg="${tg}" data-v="${n}">${n===4?'4+':n}</button>`).join('')}</div>`}`}
+const srow=(en,x,k)=>`<button class="srow" data-a="editset" data-e="${en.id}" data-s="${x.id}"><span class="k">${x.warm?'W':k}</span><span>${ex(en.exId).t==='s'?'':`${fw(x.w)||0}<span class="u">${U()}</span>`}</span><span>${x.r}<span class="u">${uR(en.exId)}</span></span><span class="k">${x.rir!=null?'RIR '+(x.rir>=4?'4+':x.rir):''}</span><span class="ck">${x.pr?'<span class="pr">PR</span>':ic('check')}</span></button>`;
 function exCard(en,s){
  const e=ex(en.exId),c=en.cfg,wk=work(en),open=s.focus===en.id,done=wk.length>=c.sets;
  const pips=Array.from({length:Math.max(c.sets,wk.length)},(_,k)=>`<i class="${k<wk.length?'on':''}"></i>`).join('');
- let h=`<div class="ex ${open?'open':''} ${done?'done':''}" id="ex-${en.id}">${swipeWrap(en.exId,`<div class="exh swf"><button class="t" data-a="focus" data-id="${en.id}"><b>${esc(e.name)}</b><small>${c.sets} × ${c.min}–${c.max} · RIR ${c.rir} · ${fmtRest(c.rest)}</small></button><span class="pips">${pips}</span><button class="ib" data-a="exmenu" data-id="${en.id}" aria-label="Exercise options">${ic('more')}</button></div>`)}`;
+ let h=`<div class="ex ${open?'open':''} ${done?'done':''}" id="ex-${en.id}">${swipeWrap(en.exId,`<div class="exh swf"><button class="t" data-a="focus" data-id="${en.id}"><b>${esc(e.name)}</b><small>${c.sets} × ${c.min}–${c.max}${isTimed(e)?' s':''}${e.t==='s'?'':' · RIR '+c.rir} · ${fmtRest(c.rest)}</small></button><span class="pips">${pips}</span><button class="ib" data-a="exmenu" data-id="${en.id}" aria-label="Exercise options">${ic('more')}</button></div>`)}`;
  if(!open)return h+(en.sets.length?`<p class="last" style="margin-top:-4px">${setList(wk)||'Warm-ups only'}</p>`:'')+'</div>';
  const sg=suggest(en.exId,c);
  if(sg.L)h+=`<p class="last">Last · ${sdate(sg.L.s.start)}: <b>${setList(work(sg.L.en))}</b></p>`;
  h+=`<div class="hint ${sg.kind}">${ic(sg.kind==='up'?'up':sg.kind==='hold'?'eq':sg.kind==='beat'?'rep':'plus')}<span>${sg.text}<small class="cue">${FO().cue}</small></span></div><div class="sets">`;
  let k=0;en.sets.forEach(x=>{if(!x.warm)k++;h+=srow(en,x,k)});
  if(!done||en.more){
-  const d=en.draft,label=d.warm?'Warm-up set':done?'Extra set':`Set ${wk.length+1} of ${c.sets}`;
+  const d=en.draft,label=d.warm?'Warm-up set':done?'Extra set':`${e.t==='s'?'Hold':'Set'} ${wk.length+1} of ${c.sets}`;
   h+=`<div class="ed">${editor(en.id,d,label)}<button class="btn pri" data-a="log" data-id="${en.id}">${ic('check')} Log ${d.warm?'warm-up':'set'}</button></div>`;
-  for(let j=wk.length+(d.warm?0:1);j<c.sets;j++)h+=`<div class="srow ghost"><span class="k">${j+1}</span><span>${(sg.w??d.w)!=null?fw(sg.w??d.w):'–'}<span class="u">${U()}</span></span><span>${sg.reps[j]}<span class="u">reps</span></span><span></span><span></span></div>`;
+  for(let j=wk.length+(d.warm?0:1);j<c.sets;j++)h+=`<div class="srow ghost"><span class="k">${j+1}</span><span>${e.t==='s'?'':`${(sg.w??d.w)!=null?fw(sg.w??d.w):'–'}<span class="u">${U()}</span>`}</span><span>${sg.reps[j]}<span class="u">${uR(en.exId)}</span></span><span></span><span></span></div>`;
   h+='</div>';
  }else{
   const nxt=s.ex.find(x=>x!==en&&work(x).length<x.cfg.sets);
@@ -815,7 +1009,7 @@ V.planedit=()=>{
  let b=`<input class="ttl" id="pname" value="${esc(p.name)}" aria-label="Plan name" autocomplete="off"><div class="chips">${p.days.map((x,i)=>`<button class="chip ${i===ui.di?'on':''}" data-a="day" data-i="${i}">${esc(x.name)}</button>`).join('')}<button class="chip" data-a="addday">${ic('plus')}Day</button></div>`;
  if(d){const sets=d.items.reduce((a,i)=>a+i.sets,0);
   b+=`<div class="dayh"><input id="dname" value="${esc(d.name)}" aria-label="Day name" autocomplete="off"><button class="ib" data-a="daymenu" aria-label="Day options">${ic('more')}</button></div><p class="mut sm" style="margin:4px 0 0">${d.items.length} exercises · ${sets} sets · about ${estMin(d.items)} min${d.items.length>1?' · drag ⠿ to reorder':''}</p>
-  <div id="ilist">${d.items.map((it,i)=>`<div class="it" data-i="${i}"><span class="grip" aria-label="Drag to reorder">${ic('grip')}</span><button class="bd" data-a="cfg" data-src="plan" data-id="${it.id}"><b>${esc(ex(it.exId).name)}</b><small>${it.sets} × ${it.min}–${it.max} · RIR ${it.rir} · ${fmtRest(it.rest)} rest</small></button></div>`).join('')}</div>
+  <div id="ilist">${d.items.map((it,i)=>`<div class="it" data-i="${i}"><span class="grip" aria-label="Drag to reorder">${ic('grip')}</span><button class="bd" data-a="cfg" data-src="plan" data-id="${it.id}"><b>${esc(ex(it.exId).name)}</b><small>${it.sets} × ${it.min}–${it.max}${isTimed(ex(it.exId))?' s':''}${ex(it.exId).t==='s'?'':' · RIR '+it.rir} · ${fmtRest(it.rest)} rest</small></button></div>`).join('')}</div>
   <button class="btn ghost" data-a="pick" data-m="plan">${ic('plus')} Add exercises</button>`}
  b+=planCheck(p);
  if(p.id!==state.active)b+=`<button class="btn pri" data-a="activate" data-id="${p.id}" style="margin-top:12px">Use this plan</button>`;
@@ -838,18 +1032,20 @@ function cfgSheet(){const c=cfgObj();if(!c)return '';const name=ex(sheetEd.src==
 
 /* ---------- exercise picker ---------- */
 function meters(e){const r=RATE[e.id]||0,n=(pick.uses||{})[e.id]||0,mx=Math.max(1,...Object.values(pick.uses||{})),pct=n?Math.max(8,Math.round(n/mx*100)):0;
- return `<span class="mtr" title="Target ${r||'unrated'} of 5 · picked ${n} time${n===1?'':'s'}"><span class="ml">Target</span><span class="mb seg${r?'':' un'}">${[1,2,3,4,5].map(i=>`<i class="${i<=r?'on':''}"></i>`).join('')}</span><span class="ml">Picks</span><span class="mb"><i style="width:${pct}%"></i></span></span>`}
-function pickList(){const q=pick.q.trim().toLowerCase();let all=[...state.custom,...LIB].filter(e=>(!pick.mu||e.m===pick.mu)&&(!q||e.name.toLowerCase().includes(q)||MUS[e.m].toLowerCase().includes(q)||EQ[e.eq].toLowerCase().includes(q)));
+ return `<span class="mtr" title="Target ${r||'unrated'} of 5 · picked ${n} time${n===1?'':'s'}">${e.t==='s'?'':`<span class="ml">Target</span><span class="mb seg${r?'':' un'}">${[1,2,3,4,5].map(i=>`<i class="${i<=r?'on':''}"></i>`).join('')}</span>`}<span class="ml">Picks</span><span class="mb"><i style="width:${pct}%"></i></span></span>`}
+const hay=e=>(e.name+' '+MUS[e.m]+' '+e.sec.map(m=>MUS[m]).join(' ')+' '+tagsOf(e).join(' ')).toLowerCase();
+function pickList(){const q=pick.q.trim().toLowerCase().split(/\s+/).filter(Boolean);let all=[...state.custom,...LIB].filter(e=>(!pick.mu||e.m===pick.mu)&&(!pick.tag||tagsOf(e).includes(pick.tag))&&(!q.length||q.every(w=>hay(e).includes(w))));
  const u=pick.uses||{};if(pick.mu)all=[...all].sort((a,b)=>(RATE[b.id]||0)-(RATE[a.id]||0)||(u[b.id]||0)-(u[a.id]||0)||a.name.localeCompare(b.name));
- return all.map(e=>{const on=pick.sel.includes(e.id),cur=e.id===pick.cur,orig=pick.orig&&e.id===pick.orig&&!cur,n=u[e.id]||0;return `<button class="pi ${on?'on':''}${cur?' cur':''}" data-a="pickx" data-id="${e.id}" ${cur?'disabled':''} aria-label="${esc(e.name)}, target ${RATE[e.id]||'unrated'} of 5, picked ${n} time${n===1?'':'s'}"><span><b>${esc(e.name)}</b><small>${cur?'<em class="ctag">Current</em>':orig?'<em class="ctag">In your plan</em>':''}${MUS[e.m]} · ${EQ[e.eq]}${e.custom?' · custom':''}</small></span>${meters(e)}${pick.m.includes('swap')?'':`<i>${on?ic('check'):''}</i>`}</button>`}).join('')+`<button class="pi new" data-a="newex">${ic('plus')}Create ${pick.q.trim()?'“'+esc(pick.q.trim())+'”':'a custom exercise'}</button>`}
+ return all.map(e=>{const on=pick.sel.includes(e.id),cur=e.id===pick.cur,orig=pick.orig&&e.id===pick.orig&&!cur,n=u[e.id]||0;return `<button class="pi ${on?'on':''}${cur?' cur':''}" data-a="pickx" data-id="${e.id}" ${cur?'disabled':''} aria-label="${esc(e.name)}, target ${RATE[e.id]||'unrated'} of 5, picked ${n} time${n===1?'':'s'}"><span><b>${esc(e.name)}</b><small>${cur?'<em class="ctag">Current</em>':orig?'<em class="ctag">In your plan</em>':''}${MUS[e.m]} · ${EQ[e.eq]}${tagsOf(e).filter(t=>!['Home','Compound','Isolation','Machine',EQ[e.eq]].includes(t)).slice(0,2).map(t=>' · '+t).join('')}${e.custom?' · custom':''}</small></span>${meters(e)}${pick.m.includes('swap')?'':`<i>${on?ic('check'):''}</i>`}</button>`}).join('')+`<button class="pi new" data-a="newex">${ic('plus')}Create ${pick.q.trim()?'“'+esc(pick.q.trim())+'”':'a custom exercise'}</button>`}
 const pickSheet=()=>`<div class="grab"></div><div class="shh"><h3>${pick.m.includes('swap')?(pick.cur?'Swap '+esc(ex(pick.cur).name):'Swap exercise'):'Add exercises'}</h3>${pick.m.includes('swap')?'':`<button class="btn sm pri" id="padd" data-a="pickdone" ${pick.sel.length?'':'disabled'}>Add${pick.sel.length?' '+pick.sel.length:''}</button>`}</div>
- <input id="pq" class="search" type="search" placeholder="Search ${LIB.length+state.custom.length} exercises" value="${esc(pick.q)}" autocomplete="off" aria-label="Search exercises">
- <div class="chips">${[['','All'],...Object.entries(MUS)].map(([k,n])=>`<button class="chip ${pick.mu===k?'on':''}" data-a="pmu" data-k="${k}">${n}</button>`).join('')}</div>${pick.m==='preswap'?`<div class="fld" style="padding-top:4px"><span>Also change my plan<small>Off: swap for this workout only</small></span><button class="sw" role="switch" aria-checked="${!!pick.keep}" aria-label="Also change my plan" data-a="pkeep"><i></i></button></div>`:''}<p class="plg"><span class="mb seg"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>Target: how well it loads the muscle (out of 5)<span class="mb"><i style="width:60%"></i></span>Picks: how often you've trained it</p><div id="plist">${pickList()}</div>`;
+ <input id="pq" class="search" type="search" placeholder="Search ${LIB.length+state.custom.length} exercises, muscles or tags" value="${esc(pick.q)}" autocomplete="off" aria-label="Search exercises">
+ <div class="chips">${[['','All'],...Object.entries(MUS)].map(([k,n])=>`<button class="chip ${pick.mu===k?'on':''}" data-a="pmu" data-k="${k}">${n}</button>`).join('')}</div>
+ <div class="chips tagc">${TAGS.map(t=>`<button class="chip${pick.tag===t?' on':''}" data-a="ptag" data-k="${t}">${t}</button>`).join('')}</div>${pick.m==='preswap'?`<div class="fld" style="padding-top:4px"><span>Also change my plan<small>Off: swap for this workout only</small></span><button class="sw" role="switch" aria-checked="${!!pick.keep}" aria-label="Also change my plan" data-a="pkeep"><i></i></button></div>`:''}<p class="plg"><span class="mb seg"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></span>Target: how well it loads the muscle (out of 5)<span class="mb"><i style="width:60%"></i></span>Picks: how often you've trained it</p><div id="plist">${pickList()}</div>`;
 const newExSheet=()=>`<div class="grab"></div><h3>Custom exercise</h3>
  <div class="fld col"><span>Name</span><input class="txt" id="nxn" value="${esc(nx.name)}" autocomplete="off" placeholder="e.g. Cable Y-Raise"></div>
  <div class="fld col"><span>Main muscle</span><select id="nxm">${Object.entries(MUS).map(([k,n])=>`<option value="${k}" ${nx.m===k?'selected':''}>${n}</option>`).join('')}</select></div>
  <div class="fld col"><span>Equipment</span><select id="nxe">${Object.entries(EQ).map(([k,n])=>`<option value="${k}" ${nx.eq===k?'selected':''}>${n}</option>`).join('')}</select></div>
- <div class="fld col"><span>Type<small>Sets the weight step and default rest</small></span><div class="seg"><button class="${nx.t==='c'?'on':''}" data-a="nxt" data-v="c">Compound</button><button class="${nx.t==='i'?'on':''}" data-a="nxt" data-v="i">Isolation</button></div></div>
+ <div class="fld col"><span>Type<small>Sets the weight step and default rest</small></span><div class="seg"><button class="${nx.t==='c'?'on':''}" data-a="nxt" data-v="c">Compound</button><button class="${nx.t==='i'?'on':''}" data-a="nxt" data-v="i">Isolation</button><button class="${nx.t==='s'?'on':''}" data-a="nxt" data-v="s">Stretch</button></div></div>
  <div class="two" style="margin-top:14px"><button class="btn" data-a="nxback">Back</button><button class="btn pri" data-a="nxsave">Save</button></div>`;
 
 /* ---------- progress ---------- */
@@ -864,7 +1060,7 @@ V.progress=()=>{
  ${keys.map(k=>`<div class="vb"><span>${MUS[k]}</span><div class="tr"><div class="fh" style="left:${pc(v[k])}%;width:${Math.max(0,Math.min(100-pc(v[k]),pc(hlp[k]/2)))}%"></div><div class="f" style="width:${pc(v[k])}%;background:${volCol(v[k],TT[k])}"></div>${TT[k]?`<i class="tk" style="left:${pc(TT[k])}%"></i>`:''}</div><span class="v">${v[k]}${TT[k]?`<small>/${TT[k]}</small>`:''}</span></div>`).join('')}
  <div class="lg"><span><i style="background:var(--blue)"></i>Behind plan</span><span><i style="background:var(--grn)"></i>On plan</span><span><i style="background:var(--yel)"></i>Well over plan</span><span><i style="background:var(--ink);opacity:.25"></i>Helper sets (half credit)</span></div>
  <p class="mut sm" style="margin:8px 0 0">Bars count sets where the muscle is the main target. The tick is what your plan calls for in a full week. Each workout aims for about 9 sets on its primary muscle and about 6 on each secondary one.</p>`;
- const seen=new Map();[...state.sessions].reverse().forEach(s=>s.ex.forEach(e=>{if(work(e).length&&!seen.has(e.exId))seen.set(e.exId,s.start)}));
+ const seen=new Map();[...state.sessions].reverse().forEach(s=>s.ex.forEach(e=>{if(work(e).length&&!isTimed(ex(e.exId))&&!seen.has(e.exId))seen.set(e.exId,s.start)}));
  b+=`<div class="sec"><h2>Lift trends</h2></div>`;
  if(!seen.size)return {h:hdr('Progress',lead()),b:b+`<div class="card empty"><b>No lifts logged yet</b>Charts and records appear after your first workout.</div>`};
  if(!seen.has(ui.pex))ui.pex=[...seen.keys()][0];
@@ -934,7 +1130,7 @@ V.settings=()=>{const st=state.settings,inc=st.inc[U()],steps=U()==='lb'?[1,2.5,
  <label class="btn ghost" for="impf" style="margin-top:8px">Import backup file</label><input type="file" id="impf" accept="application/json,.json" hidden>
  <div class="sec"><h2>Data</h2></div>
  ${hasSample?'<button class="btn" data-a="rmsample">Remove sample data</button>':'<button class="btn" data-a="sample">Load sample data</button>'}<button class="btn dng" data-a="erase" style="margin-top:8px">Erase everything</button>
- <p class="mut sm" style="margin-top:22px">RepLog 1.5 · ${state.sessions.length} workouts · ${state.plans.length} plans</p>`;
+ <p class="mut sm" style="margin-top:22px">RepLog 1.6 · ${state.sessions.length} workouts · ${state.plans.length} plans</p>`;
  return {h:hdr('Settings',backBtn('train')),b}};
 
 /* ---------- sample data ---------- */
@@ -1005,7 +1201,10 @@ const MSH = {
   glutes:  { b: ['M35 82Q42 80 49.5 84L49.5 99Q42 103 35 98Z', 'M65 82Q58 80 50.5 84L50.5 99Q58 103 65 98Z'] },
   hams:    { b: ['M35 102L48 102L47 132Q43 136 39 132L35 112Z', 'M65 102L52 102L53 132Q57 136 61 132L65 112Z'] },
   calves:  { f: ['M39 143Q37 152 39 162L42 164L43 145Z', 'M61 143Q63 152 61 162L58 164L57 145Z'],
-             b: ['M38 142Q36 152 39 164L46 164Q48 152 46 142Z', 'M62 142Q64 152 61 164L54 164Q52 152 54 142Z'] }
+             b: ['M38 142Q36 152 39 164L46 164Q48 152 46 142Z', 'M62 142Q64 152 61 164L54 164Q52 152 54 142Z'] },
+  obliques:  { f: ['M35.5 55L42 57.5L42 82L36.5 79Q33.5 67 35.5 55Z', 'M64.5 55L58 57.5L58 82L63.5 79Q66.5 67 64.5 55Z'] },
+  lowerback: { b: ['M46.6 57H53.4L54.2 79Q50 81.5 45.8 79Z'] },
+  adductors: { f: ['M45.6 96L49.4 96L49 125L44.6 119Z', 'M54.4 96L50.6 96L51 125L55.4 119Z'] }
 };
 function bodyMap(m, sec, cls) {
   const shapes = (side, dx) => Object.entries(MSH).map(([k, v]) => (v[side] || []).map(d =>
@@ -1095,10 +1294,11 @@ machine-crunch|Set the seat and hold the handles;Curl your torso down;Return slo
 decline-crunch|Hook your feet on a decline bench;Curl up until your torso is upright;Lower slowly|Abs
 wrist-curl|Rest your forearms on your thighs or a bench, palms up;Curl your wrists up;Lower into a stretch|Inner forearm
 reverse-curl|Hold the bar palms down at shoulder width;Curl up keeping your wrists straight;Lower slowly|Outer forearm and biceps`.split('\n').map(l=>{const [id,st,feel]=l.split('|');return [id,{steps:st.split(';'),feel}]}));
+LIB.forEach(e=>{if(e._h)HOW[e.id]=e._h});
 const miniMap=id=>{const e=ex(id);return bodyMap(e.m,e.sec,'bmap mini')};
 const swipeWrap=(id,inner)=>`<div class="swc"><button class="swb" data-a="how" data-x="${esc(id)}" aria-label="How to do ${esc(ex(id).name)}">${miniMap(id)}</button>${inner}</div>`;
 const howSheet=id=>()=>{const e=ex(id),h=HOW[id];
- return `<div class="grab"></div><h3>${esc(e.name)}</h3><p class="mut sm" style="margin:0 0 6px">${MUS[e.m]}${e.sec.length?' · also '+e.sec.map(m=>MUS[m].toLowerCase()).join(', '):''} · ${EQ[e.eq]}</p>
+ return `<div class="grab"></div><h3>${esc(e.name)}</h3><p class="mut sm" style="margin:0 0 6px">${MUS[e.m]}${e.sec.length?' · also '+e.sec.map(m=>MUS[m].toLowerCase()).join(', '):''} · ${EQ[e.eq]}</p><p class="tagl">${tagsOf(e).map(t=>`<span>${t}</span>`).join('')}</p>
  <div class="bwrap">${bodyMap(e.m,e.sec,'bmap')}<span class="bl">Front</span><span class="bl r">Back</span></div>
  <div class="lg" style="justify-content:center;margin:2px 0 8px"><span><i style="background:var(--red)"></i>Main muscle</span>${e.sec.length?'<span><i style="background:var(--red);opacity:.4"></i>Also works</span>':''}</div>
  ${h?`<div class="howh">Where to feel it</div><p class="feel">${esc(h.feel)}</p><div class="howh">How to do it</div><ol class="steps">${h.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:'<p class="mut">This is a custom exercise, so there are no instructions yet. The map shows the muscle you picked for it.</p>'}
@@ -1202,7 +1402,7 @@ const A={
  focus:d=>{state.cur.focus=d.id;render();const el=$('#ex-'+d.id);if(el)el.scrollIntoView({block:'start',behavior:'smooth'})},
  step:d=>{const o=tgt(d.tg);if(!o)return;const dir=+d.d;
   if(d.f==='w'){const inc=incOf(tgEx(d.tg)),v=o.w==null?0:toD(o.w);o.w=fromD(Math.max(0,Math.round((v+dir*inc)*100)/100));setIn(d.tg,'w',fw(o.w))}
-  else{o.r=Math.max(0,(o.r||0)+dir);setIn(d.tg,'r',o.r)}
+  else{o.r=Math.max(0,(o.r||0)+dir*(isTimed(tgEx(d.tg))?5:1));setIn(d.tg,'r',o.r)}
   if(d.tg!=='s')saveSoon()},
  rir:d=>{const o=tgt(d.tg);if(!o)return;o.rir=o.rir===+d.v?null:+d.v;d.tg==='s'?renderSheet():(save(),render())},
  warm:d=>{const o=tgt(d.tg);if(!o)return;const inc=incOf(tgEx(d.tg));o.warm=!o.warm;
@@ -1210,7 +1410,7 @@ const A={
   d.tg==='s'?renderSheet():(save(),render())},
  log:d=>{unlockAudio();const s=state.cur,en=s.ex.find(e=>e.id===d.id),o=en.draft;if(!(o.r>0)){toast('Enter your reps first');return}
   const prior=bestE1(en.exId,s),set={id:uid(),w:o.w||0,r:o.r,rir:o.rir,warm:!!o.warm,t:Date.now()};
-  if(!set.warm&&prior>0&&e1(set.w,set.r)>prior+.01){set.pr=true;toast(`New PR · est. 1RM ${Math.round(toD(e1(set.w,set.r)))} ${U()}`);try{state.settings.vib&&navigator.vibrate&&navigator.vibrate(60)}catch(e){}}
+  if(!set.warm&&!isTimed(ex(en.exId))&&prior>0&&e1(set.w,set.r)>prior+.01){set.pr=true;toast(`New PR · est. 1RM ${Math.round(toD(e1(set.w,set.r)))} ${U()}`);try{state.settings.vib&&navigator.vibrate&&navigator.vibrate(60)}catch(e){}}
   en.sets.push(set);const n=work(en).length,sg=suggest(en.exId,en.cfg);
   en.draft=set.warm?{w:sg.w??o._w??set.w,r:sg.reps[0],rir:null,warm:false}:{w:set.w,r:sg.reps[n]??set.r,rir:null,warm:false};
   if(!set.warm&&n>=en.cfg.sets){en.more=false;const i=s.ex.indexOf(en),nx_=s.ex.find((e,j)=>j>i&&work(e).length<e.cfg.sets)||s.ex.find(e=>work(e).length<e.cfg.sets);if(nx_)s.focus=nx_.id}
@@ -1236,7 +1436,7 @@ const A={
   const st=sstats(s),prs=s.ex.flatMap(en=>en.sets.filter(x=>x.pr).map(x=>`${esc(ex(en.exId).name)}: ${fw(x.w)} × ${x.r}`)),p=activePlan();
   openSheet(()=>`<div class="grab"></div><h3>Workout saved</h3><p class="mut sm" style="margin:0">${esc(s.name)} · ${fdate(s.start)}</p><div class="stats">${stat('Time',dur(s.end-s.start))}${stat('Working sets',st.sets)}${stat('Volume',fvol(st.vol),U())}${stat('PRs',st.prs)}</div>${prs.length?`<div class="dlist">${prs.map(x=>`<div class="dx"><span class="pr">PR</span> ${x}</div>`).join('')}</div>`:''}${p&&p.days.length&&s.planId===p.id?`<p class="mut">Next up: <b style="color:var(--ink)">${esc(nextDay(p).name)}</b></p>`:''}<button class="btn pri" data-a="closesheet" style="margin-top:8px">Done</button>`)},
  discard:(d,t)=>{if(!armed(t))return;state.cur=null;save();try{wl&&wl.release()}catch(e){}wl=null;closeSheet();go('train')},
- pick:d=>{pick={m:d.m,id:d.id,day:d.day,q:'',mu:'',sel:[],keep:false,uses:usage()};
+ pick:d=>{pick={m:d.m,id:d.id,day:d.day,q:'',mu:'',tag:'',sel:[],keep:false,uses:usage()};
   if(d.m==='swap'){const en=state.cur&&state.cur.ex.find(e=>e.id===d.id);pick.cur=en&&en.exId}
   if(d.m==='pswap'){const it=curPlan()&&curPlan().days[ui.di].items.find(i=>i.id===d.id);pick.cur=it&&it.exId}
   if(d.m==='preswap'){pick.cur=d.x;const p=activePlan(),dy=p&&p.days.find(x=>x.id===d.day),it=dy&&dy.items.find(i=>i.id===d.id);pick.orig=it&&it.exId}
@@ -1245,6 +1445,7 @@ const A={
  pkeep:()=>{pick.keep=!pick.keep;renderSheet()},
  unswapall:d=>{if(state.pre)delete state.pre[d.day];save();render();toast('Back to the planned exercises')},
  pmu:d=>{pick.mu=d.k;renderSheet()},
+ ptag:d=>{pick.tag=pick.tag===d.k?'':d.k;renderSheet()},
  pickx:d=>{if(pick.m.includes('swap')){applySwap(d.id);return}const i=pick.sel.indexOf(d.id);i<0?pick.sel.push(d.id):pick.sel.splice(i,1);$('#plist').innerHTML=pickList();const b=$('#padd');b.disabled=!pick.sel.length;b.textContent='Add'+(pick.sel.length?' '+pick.sel.length:'')},
  pickdone:()=>{const ids=pick.sel;if(pick.m==='plan'){const d=curPlan().days[ui.di];ids.forEach(id=>{const c=defCfg(ex(id));d.items.push({id:uid(),exId:id,...c})})}
   else{const s=state.cur;ids.forEach(id=>s.ex.push(mkEntry(id,defCfg(ex(id)))));if(!s.ex.find(e=>e.id===s.focus&&work(e).length<e.cfg.sets))s.focus=s.ex[s.ex.length-ids.length].id}

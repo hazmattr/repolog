@@ -1,5 +1,5 @@
 // RepLog service worker: works offline after the first visit.
-const CACHE = 'replog-v6';
+const CACHE = 'replog-v7';
 const CORE = ['./', './index.html', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './maskable-512.png', './icon-180.png', './icon-32.png'];
 
